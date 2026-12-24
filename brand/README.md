@@ -13,6 +13,16 @@ Without it the app builds as WeBuddhist, so existing commands, CI and tests work
 
 An Android build also needs a Firebase file with a client for the brand's package name, `android/app/src/prod/google-services.json`: the one in this repo knows only WeBuddhist's, so the template and a new brand don't build for Android until their own is in place. Web builds and tests don't need it.
 
+## Releasing a community app
+The release workflow (`.github/workflows/release-prod.yml`) reads two Actions variables of the app's repository, so a community app sets them instead of changing the workflow:
+
+| Variable | What it sets | Without it |
+|---|---|---|
+| `BRAND` | The `brand/<app-id>/` folder to build. Its `BRAND_PACKAGE_NAME` is the Google Play listing builds go to. | `webuddhist` |
+| `RELEASE_PLATFORMS` | Which of `android`, `ios` and `web` to build, comma-separated, e.g. `android` | `android,ios,web` |
+
+Google Play takes an app's first build only by hand: upload it in Play Console (Test and release → Internal testing) before CI uploads the next ones.
+
 ## Keys
 All keys are flat in `brand.json`. Text and colours are JSON strings, colours as `"0xAARRGGBB"`; numbers and `true`/`false` are plain JSON. Every brand file has exactly the keys of `webuddhist/brand.json`.
 
