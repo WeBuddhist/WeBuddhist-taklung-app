@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/l10n/generated/app_localizations.dart';
 import 'package:flutter_pecha/core/widgets/meditation_icon.dart';
 import 'package:flutter_pecha/core/widgets/reels_icon.dart';
@@ -99,6 +100,7 @@ void main() {
       expect(MainTab.connect.index, 2);
       expect(MainTab.me.index, 3);
       expect(MainTab.learn.index, 4);
+      expect(MainTab.live.index, 5);
     });
 
     testWidgets('Learn shows the reels icon, filled once selected', (
@@ -154,6 +156,18 @@ void main() {
         MainTab.connect.index,
         MainTab.me.index,
       ]);
+    });
+
+    testWidgets('Live sits between Practice and Connect, only with the brand '
+        'switch', (tester) async {
+      final order = await _barOrder(tester);
+      if (!Brand.showsLive) {
+        expect(order, isNot(contains(MainTab.live.index)));
+        return;
+      }
+      final live = order.indexOf(MainTab.live.index);
+      expect(order[live - 1], MainTab.practice.index);
+      expect(order[live + 1], MainTab.connect.index);
     });
 
     testWidgets('no reels icon, and the second item is Practice', (

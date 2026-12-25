@@ -155,6 +155,16 @@ void main() {
     expect(replays.single.session, 1);
   });
 
+  test('replays can keep the newest link, for a session that is over', () {
+    final session = GroupEventLiveSession(preferredLanguage: 'en')
+      ..liveStreams['en'] = live;
+    final replays = session.replays(
+      _event(youtube: [_link(live, order: 2), _link(older, order: 1)]),
+      excludeLive: false,
+    );
+    expect(replays.map((r) => r.videoId), [older, live]);
+  });
+
   test('knowsStream is false while loading or failed', () {
     expect(
       GroupEventLiveSession.knowsStream(GroupEventLiveStatus.loading),
