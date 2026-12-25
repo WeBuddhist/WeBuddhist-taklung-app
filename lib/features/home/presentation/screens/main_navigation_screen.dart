@@ -14,6 +14,7 @@ import 'package:flutter_pecha/features/connect/presentation/providers/connect_sp
 import 'package:flutter_pecha/features/connect/presentation/screens/connect_tab_screen.dart';
 import 'package:flutter_pecha/features/home/presentation/screens/home_screen.dart';
 import 'package:flutter_pecha/features/home/presentation/widgets/verse_home_widget_sync.dart';
+import 'package:flutter_pecha/features/live/presentation/screens/live_screen.dart';
 import 'package:flutter_pecha/features/practice/presentation/screens/practice_explore_screen.dart';
 import 'package:flutter_pecha/shared/widgets/appBottomNavBar/app_bottom_nav_bar.dart';
 import 'package:flutter_pecha/shared/widgets/appBottomNavBar/app_bottom_nav_item.dart';
@@ -28,7 +29,7 @@ import 'package:go_router/go_router.dart';
 /// New tabs go at the end so existing indexes (deep links, push routing,
 /// analytics) keep their meaning; the bar draws items in list order, not
 /// index order, so [MainTab.learn] can sit second, after Home.
-enum MainTab { home, practice, connect, me, learn }
+enum MainTab { home, practice, connect, me, learn, live }
 
 final mainNavigationIndexProvider = StateProvider<int>(
   (ref) => MainTab.home.index,
@@ -52,7 +53,8 @@ final pendingOnboardingLandingProvider =
 
 /// [connectHasUnread] dots the Connect tab: a joined space has unread chat or
 /// prayer requests. With `LEARN_TAB_ENABLED` on the bar reads Home · Learn ·
-/// Practice · Connect · Me; off, Home · Practice · Connect · Me. Only the
+/// Practice · Connect · Me; off, Home · Practice · Connect · Me. A brand with
+/// Live ([Brand.showsLive]) adds it between Practice and Connect. Only the
 /// list order moves: each item's `type` stays its [MainTab] index.
 List<AppBottomBarItemModel<int>> mainNavigationItems(
   BuildContext context, {
@@ -83,6 +85,14 @@ List<AppBottomBarItemModel<int>> mainNavigationItems(
         selectedWidget: const PracticeExploreScreen(),
         selectedIcon: const MeditationIcon(fill: true),
         unSelectedIcon: const MeditationIcon(),
+      ),
+    if (Brand.showsLive)
+      AppBottomBarItemModel(
+        type: MainTab.live.index,
+        label: localizations.nav_live,
+        selectedWidget: const LiveScreen(),
+        selectedIconData: AppAssets.liveSelected,
+        unSelectedIconData: AppAssets.liveUnselected,
       ),
     if (Brand.featureConnect)
       AppBottomBarItemModel(
