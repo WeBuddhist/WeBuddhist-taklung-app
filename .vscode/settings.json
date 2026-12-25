@@ -2,5 +2,6 @@
   "arb-editor.suppressedWarnings": [
     "missing_metadata_for_key"
   ],
-  "postman.settings.dotenv-detection-notification-visibility": false
+  "postman.settings.dotenv-detection-notification-visibility": false,
+  "dart.flutterSdkPath": ".fvm/versions/3.41.9"
 }
