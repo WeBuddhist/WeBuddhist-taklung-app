@@ -39,6 +39,7 @@ All keys are flat in `brand.json`. Text and colours are JSON strings, colours as
 | `BRAND_RADIUS_CARD`, `_BUTTON`, `_INPUT`, `_CHIP` | Corner radii in points, whole numbers; snack bars use the chip radius |
 | `BRAND_TEXT_SIZE_*` | The nine text sizes, from caption to display, whole numbers |
 | `BRAND_FONT_UI`, `BRAND_FONT_CONTENT` | Latin interface and reading fonts, as Google Fonts names; a name Google Fonts doesn't have falls back to Inter. Tibetan, Chinese and Devanagari fonts don't change |
+| `BRAND_LIVE_EVENT_ID` | The event the Live tab streams and whose recitation it follows. Empty hides the Live tab |
 | `BRAND_FEATURE_*` | Feature switches, below |
 
 ## Images
@@ -48,6 +49,6 @@ All keys are flat in `brand.json`. Text and colours are JSON strings, colours as
 ## Feature switches
 A switch that's `false` removes the feature's own ways in: its tabs, tiles, buttons and menu rows. A link or notification into it opens Home. Other features' flows still open it (a plan task still opens the timer), so nothing breaks halfway. Its code stays in the build.
 
-Switches: `CONNECT`, `SPACES`, `PRACTICE`, `PLANS`, `READER`, `CHAT`, `PRAYER_REQUESTS`, `MALA`, `CALENDAR`, `TIMER`, `POEMS`, `LEARN`. Sign-in, onboarding, notifications, Home and Me have none.
+Switches: `CONNECT`, `SPACES`, `PRACTICE`, `PLANS`, `READER`, `CHAT`, `PRAYER_REQUESTS`, `MALA`, `CALENDAR`, `TIMER`, `POEMS`, `LEARN`, `LIVE`. Sign-in, onboarding, notifications, Home and Me have none.
 
 A new feature in a community app goes behind a new switch, off for `webuddhist` and `template`, so it can be offered to the mother app.

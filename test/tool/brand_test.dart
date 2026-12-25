@@ -488,6 +488,23 @@ void main() {
       );
     });
 
+    test('warns about Live without an event', () async {
+      _writeBrand(
+        root,
+        'webuddhist',
+        _readBrand(root, 'webuddhist')..['BRAND_FEATURE_LIVE'] = true,
+      );
+      final List<CheckResult> results = await runDoctor(
+        root,
+        'webuddhist',
+        probes: _probes(),
+      );
+      expect(
+        results.map((CheckResult r) => r.line),
+        contains(startsWith('! Live is on but no event is set')),
+      );
+    });
+
     test('flags this computer\'s Flutter and Android toolchain', () async {
       final List<CheckResult> results = await runDoctor(
         root,

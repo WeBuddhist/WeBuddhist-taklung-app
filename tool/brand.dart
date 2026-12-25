@@ -352,6 +352,7 @@ Future<List<CheckResult>> runDoctor(
   if (values != null) {
     _checkMicrophone(root, appId, values, results);
     _checkConnectHasSpaces(values, results);
+    _checkLiveHasEvent(values, results);
   }
   results.add(await _checkFlutterVersion(root, probes));
   results.add(await _checkAndroidToolchain(probes));
@@ -804,6 +805,25 @@ void _checkConnectHasSpaces(
         CheckStatus.warn,
         'Connect is on but spaces are off: members would see an empty tab',
         fix: 'turn BRAND_FEATURE_SPACES on, or BRAND_FEATURE_CONNECT off',
+      ),
+    );
+  }
+}
+
+/// The Live tab streams one event: without its ID the tab stays hidden.
+void _checkLiveHasEvent(
+  Map<String, Object?> values,
+  List<CheckResult> results,
+) {
+  final Object? eventId = values['BRAND_LIVE_EVENT_ID'];
+  if (values['BRAND_FEATURE_LIVE'] == true &&
+      (eventId is! String || eventId.trim().isEmpty)) {
+    results.add(
+      const CheckResult(
+        CheckStatus.warn,
+        'Live is on but no event is set: the Live tab stays hidden',
+        fix: 'set BRAND_LIVE_EVENT_ID to the event to stream, or turn '
+            'BRAND_FEATURE_LIVE off',
       ),
     );
   }
