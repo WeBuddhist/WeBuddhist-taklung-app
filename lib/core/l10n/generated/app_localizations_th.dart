@@ -6179,4 +6179,37 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get onboarding_event_over => 'กิจกรรมนี้สิ้นสุดแล้ว';
+
+  @override
+  String get nav_live => 'Live';
+
+  @override
+  String get live_tab_text => 'Live text';
+
+  @override
+  String get live_tab_chapters => 'Chapters';
+
+  @override
+  String get live_tab_recordings => 'Recordings';
+
+  @override
+  String get live_no_chapters => 'This text has no chapters to show.';
+
+  @override
+  String get live_waiting_for_session =>
+      'The text follows along here once the session starts.';
+
+  @override
+  String get live_no_recordings => 'No recordings yet.';
+
+  @override
+  String get live_chapters_unavailable =>
+      'Chapters show here once a session has started.';
+
+  @override
+  String get live_sign_in_hint =>
+      'Sign in to watch the live session and follow its text.';
+
+  @override
+  String get live_unavailable => 'The live session couldn\'t be loaded.';
 }

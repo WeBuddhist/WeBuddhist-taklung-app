@@ -10764,6 +10764,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This event has ended.'**
   String get onboarding_event_over;
+
+  /// Bottom navigation tab that opens the live stream and the text recited in it
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get nav_live;
+
+  /// Tab under the Live stream showing the text being recited, following the reciter's place
+  ///
+  /// In en, this message translates to:
+  /// **'Live text'**
+  String get live_tab_text;
+
+  /// Tab under the Live stream listing the chapters of the recited text, to read freely
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters'**
+  String get live_tab_chapters;
+
+  /// Tab under the Live player listing past sessions' recordings, shown when nothing is live
+  ///
+  /// In en, this message translates to:
+  /// **'Recordings'**
+  String get live_tab_recordings;
+
+  /// Shown in the Live tab's Chapters list when the recited text has no table of contents
+  ///
+  /// In en, this message translates to:
+  /// **'This text has no chapters to show.'**
+  String get live_no_chapters;
+
+  /// Shown in the Live text tab before the reciter has started
+  ///
+  /// In en, this message translates to:
+  /// **'The text follows along here once the session starts.'**
+  String get live_waiting_for_session;
+
+  /// Shown in the Live tab's Recordings list when there are none
+  ///
+  /// In en, this message translates to:
+  /// **'No recordings yet.'**
+  String get live_no_recordings;
+
+  /// Shown in the Live tab's Chapters list when no text is known yet
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters show here once a session has started.'**
+  String get live_chapters_unavailable;
+
+  /// Shown on the Live tab to someone not signed in
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to watch the live session and follow its text.'**
+  String get live_sign_in_hint;
+
+  /// Shown on the Live tab when its event fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'The live session couldn\'t be loaded.'**
+  String get live_unavailable;
 }
 
 class _AppLocalizationsDelegate

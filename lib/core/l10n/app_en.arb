@@ -3711,5 +3711,45 @@
   "onboarding_event_over": "This event has ended.",
   "@onboarding_event_over": {
     "description": "Onboarding: message when the event someone tapped, or came for from a link, is over."
+  },
+  "nav_live": "Live",
+  "@nav_live": {
+    "description": "Bottom navigation tab that opens the live stream and the text recited in it"
+  },
+  "live_tab_text": "Live text",
+  "@live_tab_text": {
+    "description": "Tab under the Live stream showing the text being recited, following the reciter's place"
+  },
+  "live_tab_chapters": "Chapters",
+  "@live_tab_chapters": {
+    "description": "Tab under the Live stream listing the chapters of the recited text, to read freely"
+  },
+  "live_tab_recordings": "Recordings",
+  "@live_tab_recordings": {
+    "description": "Tab under the Live player listing past sessions' recordings, shown when nothing is live"
+  },
+  "live_no_chapters": "This text has no chapters to show.",
+  "@live_no_chapters": {
+    "description": "Shown in the Live tab's Chapters list when the recited text has no table of contents"
+  },
+  "live_waiting_for_session": "The text follows along here once the session starts.",
+  "@live_waiting_for_session": {
+    "description": "Shown in the Live text tab before the reciter has started"
+  },
+  "live_no_recordings": "No recordings yet.",
+  "@live_no_recordings": {
+    "description": "Shown in the Live tab's Recordings list when there are none"
+  },
+  "live_chapters_unavailable": "Chapters show here once a session has started.",
+  "@live_chapters_unavailable": {
+    "description": "Shown in the Live tab's Chapters list when no text is known yet"
+  },
+  "live_sign_in_hint": "Sign in to watch the live session and follow its text.",
+  "@live_sign_in_hint": {
+    "description": "Shown on the Live tab to someone not signed in"
+  },
+  "live_unavailable": "The live session couldn't be loaded.",
+  "@live_unavailable": {
+    "description": "Shown on the Live tab when its event fails to load"
   }
 }
