@@ -106,8 +106,10 @@ class GroupEventLiveSession {
       status != GroupEventLiveStatus.failed;
 
   /// The event's recordings: its own YouTube links, minus the streams that
-  /// are live right now, in display order.
-  List<EventReplay> replays(GroupEvent event) {
+  /// are live right now, in display order. With [excludeLive] false the
+  /// newest link counts as a recording too, for a page that knows its
+  /// session is over though the link is still the event's stream.
+  List<EventReplay> replays(GroupEvent event, {bool excludeLive = true}) {
     final videos = [
       for (final link in event.youtube)
         if (link.url.trim().isNotEmpty)
@@ -122,7 +124,7 @@ class GroupEventLiveSession {
     return EventReplays.of(
       videos,
       dayNumber: 1,
-      excludeVideoIds: liveStreams.values,
+      excludeVideoIds: excludeLive ? liveStreams.values : const [],
     );
   }
 
