@@ -12392,4 +12392,71 @@ class TolgeeAppLocalizations extends AppLocalizations {
     'onboarding_event_over',
     () => _fallback.onboarding_event_over,
   );
+
+  @override
+  String get nav_live =>
+      TolgeeBridge.get(localeName, 'nav_live', () => _fallback.nav_live);
+
+  @override
+  String get live_tab_text => TolgeeBridge.get(
+    localeName,
+    'live_tab_text',
+    () => _fallback.live_tab_text,
+  );
+
+  @override
+  String get live_tab_chapters => TolgeeBridge.get(
+    localeName,
+    'live_tab_chapters',
+    () => _fallback.live_tab_chapters,
+  );
+
+  @override
+  String get live_tab_recordings => TolgeeBridge.get(
+    localeName,
+    'live_tab_recordings',
+    () => _fallback.live_tab_recordings,
+  );
+
+  @override
+  String get live_no_chapters => TolgeeBridge.get(
+    localeName,
+    'live_no_chapters',
+    () => _fallback.live_no_chapters,
+  );
+
+  @override
+  String get live_waiting_for_session => TolgeeBridge.get(
+    localeName,
+    'live_waiting_for_session',
+    () => _fallback.live_waiting_for_session,
+  );
+
+  @override
+  String get live_no_recordings => TolgeeBridge.get(
+    localeName,
+    'live_no_recordings',
+    () => _fallback.live_no_recordings,
+  );
+
+  @override
+  String get live_chapters_unavailable => TolgeeBridge.get(
+    localeName,
+    'live_chapters_unavailable',
+    () => _fallback.live_chapters_unavailable,
+  );
+
+  @override
+  String get live_sign_in_hint => TolgeeBridge.get(
+    localeName,
+    'live_sign_in_hint',
+    () => _fallback.live_sign_in_hint,
+  );
+
+  @override
+  String get live_unavailable => TolgeeBridge.get(
+    localeName,
+    'live_unavailable',
+    () => _fallback.live_unavailable,
+  );
 }

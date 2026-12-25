@@ -292,6 +292,10 @@ class StorageKeys {
   /// the panel opens the next event on its plan or text instead.
   static const String eventPrayerPanelOpen = 'event_prayer_panel_open';
 
+  /// The text the Live tab's recitation was last on, so its Chapters list
+  /// has a text between sessions.
+  static const String liveLastTextId = 'live_last_text_id';
+
   // ========== BUSINESS LOGIC ==========
   /// Last profile update timestamp
   static const String lastProfileUpdate = 'last_profile_update';

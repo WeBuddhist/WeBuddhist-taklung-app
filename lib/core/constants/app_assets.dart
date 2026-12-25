@@ -53,6 +53,8 @@ class AppAssets {
   static const IconData settingsUnselected = PhosphorIconsRegular.gearSix;
   static const IconData connectSelected = PhosphorIconsFill.usersThree;
   static const IconData connectUnselected = PhosphorIconsRegular.usersThree;
+  static const IconData liveSelected = PhosphorIconsFill.broadcast;
+  static const IconData liveUnselected = PhosphorIconsRegular.broadcast;
   static const IconData meSelected = PhosphorIconsFill.userCircle;
   static const IconData meUnselected = PhosphorIconsRegular.userCircle;
 
